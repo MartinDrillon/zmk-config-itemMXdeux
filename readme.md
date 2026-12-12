@@ -30,6 +30,14 @@ couche musicale `music_layer` destinée au compagnon PC `bridge/` (clavicore) :
   `bt_clear`) sont restreints aux couches bureautiques
   (`layers = <default lower raise>;`) : ils ne se déclenchent jamais en
   `music_layer`.
+- **Couche flèches `arrow_layer` (index 4)** : le combo **`33 34`** (`c` + `z`,
+  restreint à `layers = <default>;`, `timeout-ms = 70`,
+  `require-prior-idle-ms = 150`) déclenche `<&sl_arrows arrows>` (sticky layer
+  de 5 s, `quick-release`) : `F13..F22` sur les 10 positions prévues (pos `0` et
+  pouces `36, 37, 39..45`), `&trans` ailleurs (dont `pos 38`). Compatible avec
+  `bt_profile_2` (`33 34 35`, 50 ms) : 3 touches < 50 ms = profil Bluetooth 2,
+  `33+34` seuls = couche flèches (fenêtre complète de 70 ms). Tant que
+  `arrow_layer` est active, les 22 combos bureautiques restent inactifs.
 - **Aucune note musicale dans ZMK** : l'iteMX2 n'embarque aucune connaissance
    du keymap du Clavicore ; modifier `clavicore/.../keymap.c` ou la
    configuration PC `bridge/` ne nécessite jamais de reflasher l'iteMX2.
