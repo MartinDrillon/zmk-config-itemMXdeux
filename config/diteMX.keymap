@@ -10,8 +10,26 @@
 #define default 0
 #define lower   1
 #define raise   2
+#define music   3
 
 / {
+    macros {
+        enter_music_macro: enter_music_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <20>;
+            bindings = <&to music>, <&kp F24>;
+        };
+        exit_music_macro: exit_music_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <20>;
+            bindings = <&to default>, <&kp F23>;
+        };
+    };
+
     behaviors {
         AHOH: exclamation_question {
             compatible = "zmk,behavior-mod-morph";
@@ -27,6 +45,20 @@
             bindings = <&kp BP_APOS>, <&kp BP_DQT>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
+        to_music: to_music {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <350>;
+            bindings = <&enter_music_macro>, <&kp>;
+        };
+        exit_music: exit_music {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <350>;
+            bindings = <&exit_music_macro>, <&none>;
+        };
     };
 };
 
@@ -35,6 +67,7 @@
     timeout-ms = <TIME>; \
     bindings = <BINDINGS>; \
     key-positions = <KEYPOS>; \
+    layers = <default lower raise>; \
   };
 //         ______________________                           ________________________
 //        |0  |1  |2  |3  |4  |5  |                         |6  |7  |8  |9  |10 |11 |
@@ -85,7 +118,7 @@
         default_layer {
 
             bindings = <
-&kp TAB	        &kp BP_AGRV	  &kp BP_B    &kp BP_EAIGU      &kp BP_DOT     &AHOH                                &kp BP_K	    &kp BP_V	    &kp BP_L	&kp BP_M	&kp BP_X	&kp BP_CCED
+&kp TAB	        &kp BP_AGRV	  &kp BP_B    &kp BP_EAIGU      &kp BP_DOT     &AHOH                                &kp BP_K	    &kp BP_V	    &kp BP_L	&kp BP_M	&kp BP_X	&to_music 0 BP_CCED
 &kp BP_COMMA	&kp BP_O	  &kp BP_U    &kp BP_A	        &kp BP_I	   &kp BP_J                             &kp BP_G        &kp BP_T	    &kp BP_S	&kp BP_N	&kp BP_R	&kp BP_F
 &lt 2 BP_W        	&kp BP_Q	  &kp BP_Y    &kp BP_EGRV	    &kp BP_P	   &kp BP_ECIR                          &APOGUI	        &kp BP_D	    &kp BP_H    &kp BP_C    &kp BP_Z	&lt 2 BP_W
                               &kp LALT   &kp LCTRL          &kp BP_E	   &mo 1      &kp LSHFT        &kp BSPC    &kp BSPC        &kp SPACE       &kp RSHFT   &kp RALT	
@@ -111,6 +144,16 @@
 &kp BP_DEG  &kp BP_LT   &kp BP_GT     &kp BP_LBKT   &kp BP_RBKT    &kp BP_TILDE                 &kp A	     &kp I	    &kp B    &kp DOT    &kp H	    &kp GRAVE
                 &trans        &trans        &trans          &trans    &trans   &trans  &trans        &trans     &trans	 &trans
                 >;      
+            };
+
+            music_layer {
+
+                bindings = <
+&kp A &kp B &kp C &kp D &kp E &kp F                    &kp G &kp H &kp I &kp J &kp K &exit_music 0 0
+&kp L &kp M &kp N &kp O &kp P &kp Q                    &kp R &kp S &kp T &kp U &kp V &kp W
+&kp X &kp Y &kp Z &kp N1 &kp N2 &kp N3                 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9
+                &kp F13 &kp F14 &kp F15 &kp F16 &kp F17   &kp F18 &kp F19 &kp F20 &kp F21 &kp F22
+                >;
             };
     
         };
