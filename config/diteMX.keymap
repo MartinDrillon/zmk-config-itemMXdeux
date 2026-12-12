@@ -11,6 +11,16 @@
 #define lower   1
 #define raise   2
 #define music   3
+#define arrows  4
+
+#define UNI(NAME, D1, D2, D3, D4) \
+  ZMK_MACRO(NAME, \
+    wait-ms = <30>; \
+    tap-ms = <30>; \
+    bindings = <&macro_press &kp LALT>, \
+               <&macro_tap &kp KP_PLUS &kp D1 &kp D2 &kp D3 &kp D4>, \
+               <&macro_release &kp LALT>; \
+  )
 
 / {
     macros {
@@ -28,6 +38,16 @@
             tap-ms = <20>;
             bindings = <&to default>, <&kp F23>;
         };
+        UNI(uni_2962, KP_N2, KP_N9, KP_N6, KP_N2)
+        UNI(uni_21bc, KP_N2, KP_N1, BP_B, BP_C)
+        UNI(uni_2954, KP_N2, KP_N9, KP_N5, KP_N4)
+        UNI(uni_2963, KP_N2, KP_N9, KP_N6, KP_N3)
+        UNI(uni_2965, KP_N2, KP_N9, KP_N6, KP_N5)
+        UNI(uni_2959, KP_N2, KP_N9, KP_N5, KP_N9)
+        UNI(uni_294e, KP_N2, KP_N9, KP_N4, BP_E)
+        UNI(uni_21c1, KP_N2, KP_N1, BP_C, KP_N1)
+        UNI(uni_2964, KP_N2, KP_N9, KP_N6, KP_N4)
+        UNI(uni_21ae, KP_N2, KP_N1, BP_A, BP_E)
     };
 
     behaviors {
@@ -62,6 +82,10 @@
     };
 };
 
+&sl {
+    release-after-ms = <5000>;
+};
+
 #define COMBO(NAME, TIME, BINDINGS, KEYPOS) \
   combo_##NAME { \
     timeout-ms = <TIME>; \
@@ -82,6 +106,7 @@
                 COMBO(circonflexe, 70, &kp BP_CARET, 8 9)
                 COMBO(tiret, 70, &kp BP_MINUS, 7 8)
                 COMBO(underscore, 70, &kp BP_UNDER, 31 32)                
+                COMBO(unicode_arrow, 70, &sl arrows, 30 31)
 
                 COMBO(fleche_haut, 50, &kp UP, 3 15)
                 COMBO(fleche_bas, 50, &kp DOWN, 15 27)
@@ -153,6 +178,16 @@
 &kp L &kp M &kp N &kp O &kp P &kp Q                    &kp R &kp S &kp T &kp U &kp V &kp W
 &kp X &kp Y &kp Z &kp N1 &kp N2 &kp N3                 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9
                 &kp F13 &kp F14 &kp F15 &kp F16 &kp F17   &kp F18 &kp F19 &kp F20 &kp F21 &kp F22
+                >;
+            };
+
+            arrow_layer {
+
+                bindings = <
+&uni_21ae &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                   &uni_2962 &uni_21bc &trans &uni_2954 &uni_2963 &uni_2965 &uni_2959 &uni_294e &uni_21c1 &uni_2964
                 >;
             };
     
