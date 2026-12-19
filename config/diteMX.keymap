@@ -13,6 +13,13 @@
 #define music   3
 #define arrows  4
 
+#define UNI(NAME, D1, D2, D3, D4) \
+  ZMK_MACRO(NAME, \
+    wait-ms = <20>; \
+    tap-ms = <20>; \
+    bindings = <&macro_tap &kp K_APP &kp BP_U &kp D1 &kp D2 &kp D3 &kp D4 &kp ENTER>; \
+  )
+
 / {
     macros {
         enter_music_macro: enter_music_macro {
@@ -29,6 +36,16 @@
             tap-ms = <20>;
             bindings = <&to default>, <&kp F23>;
         };
+        UNI(uni_2962, BP_2, BP_9, BP_6, BP_2)
+        UNI(uni_21bc, BP_2, BP_1, BP_B, BP_C)
+        UNI(uni_2954, BP_2, BP_9, BP_5, BP_4)
+        UNI(uni_2963, BP_2, BP_9, BP_6, BP_3)
+        UNI(uni_2965, BP_2, BP_9, BP_6, BP_5)
+        UNI(uni_2959, BP_2, BP_9, BP_5, BP_9)
+        UNI(uni_294e, BP_2, BP_9, BP_4, BP_E)
+        UNI(uni_21c1, BP_2, BP_1, BP_C, BP_1)
+        UNI(uni_2964, BP_2, BP_9, BP_6, BP_4)
+        UNI(uni_21ae, BP_2, BP_1, BP_A, BP_E)
     };
 
     behaviors {
@@ -175,10 +192,10 @@
             arrow_layer {
 
                 bindings = <
-&kp F22 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&uni_21ae &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-                   &kp F13 &kp F14 &trans &kp F15 &kp F16 &kp F17 &kp F18 &kp F19 &kp F20 &kp F21
+                   &uni_2962 &uni_21bc &trans &uni_2954 &uni_2963 &uni_2965 &uni_2959 &uni_294e &uni_21c1 &uni_2964
                 >;
             };
     
